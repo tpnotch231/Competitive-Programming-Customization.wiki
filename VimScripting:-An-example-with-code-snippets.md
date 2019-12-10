@@ -1,3 +1,10 @@
+**TL;DR**
+1) Download the folder Example1 from the repository. It is located in the Examples folder.
+2) Open the file Before.cpp in Vim or gVim.
+3) Go to the bottom of the page and copy the last command seen. Execute this command in Vim Normal mode.
+4) How does this work? Read on.
+**End of TL;DR**
+
 What is VimScripting? It's basically the process of writing plugins for Vim. And why would we like to learn it? Well, writing your own plugins seems redundant at first, but some simple plugins make it much more convenient to use Vim. This also improves the ability to customize Vim manyfold.
 
 Let me try and explain with an example I've written. Do note that there might be much more efficient ways to accomplish what I've done here, because VimScript, Vim's own scripting language, as I've mentioned before, is very extensive. It is a fully-featured, Turing complete, object-oriented language at that. However, for my purposes, my way gets the job done.
@@ -72,7 +79,7 @@ Do note this is a very roundabout way of doing things. The easier way to accompl
 The '\<' command only matches the following text if it appears at the beginning of a word. So \<h matches all 'h' that appear at the beginning of a word. It then replaces these with 'H', thus accomplishing the same job. A much more effective use of capture groups is shown below with snippets.
 
 **3) For expansion**
-Most of all of my for loop statements were written for traversing an array. This may have been for either taking input, or reading an element and performing an operation, or for any other reason. But the one thing they had in common was that they were all of the form
+Most of my for loop statements were written with traversing an array in mind. This may have been for either taking input, or reading an element and performing an operation, or for any other reason. But the one thing they had in common was that they were all of the form
 
                           for(int i=a; i<b; i++)
 
@@ -92,8 +99,8 @@ The seemingly pointless symbol < has it's purpose, as I shall elaborate later.
 
 To write a vim command to replace this condensed version, I first need a regular expression to recognize these strings first. That isn't too hard. 
 The first letter will always be f (it's supposed to represent a for loop). 
-The second character onwards will represent the initial value of the loop variable i. Characters must be read until a '<' symbol is encountered. A representative of any such character is the character class [^<]. 
-The exact count of these characters isn't known before hand; the initial value of the loop variable could be any number of digits, or could be another variable whose name has multiple characters. We do know that atleast one character will be encountered though, the initial value needs to be atleast one digit or character. This string can be represented by [^<]\+
+The sequence of characters from  the second character onwards represents the initial value of the loop variable i. Characters must be read until a '<' symbol is encountered. A representative of all such characters is the character class [^<] 
+The exact count of these characters isn't known before hand; the initial value of the loop variable could be any number of digits, or could be another variable whose name has multiple characters. We do know that atleast one character will be encountered though; the initial value needs to be atleast one digit or character. This string can be represented by [^<]\+
 Following the < symbol, all subsequent characters form the upper bound for the loop variable in the loop condition, whether this bound is a variable or a literal (constant). Again, this can be represented by .\+ 
 The regular expression is given below:
 
@@ -103,7 +110,7 @@ This expression just recognizes the strings defined by our pattern. We also need
 
                               f\([^<]\+\)<\(.\+\)
 
-Following this expression, the initial value for the loop variable is a string that can now be represented by \1, and the loop bound can now be represented by \2. Using this, it is very easy to create a regular expression that represents what we shall be replacing our macro with. The replacing string that forms a for loop in the place of our string is
+Following this expression, the initial value for the loop variable is a string that can now be represented by \1, and the loop bound can now be represented by \2. Using this, it is very easy to create a regular expression that represents what we shall be replacing our macro with. The string that forms a for loop in the place of our string is
 
                               for(int i=\1; i<\2; i++)
 
