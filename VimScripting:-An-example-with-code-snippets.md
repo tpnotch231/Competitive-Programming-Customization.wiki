@@ -74,7 +74,7 @@ The '\<' command only matches the following text if it appears at the beginning 
 _3) For expansion_
 Most of all my for loop statements were written for traversing an array. This may have been for either taking input, or reading an element and performing an operation, or for any other reason. But the one thing they had in common was that they were all of the form
 
-                                               for(int i=a; i<b; i++)
+                                          for(int i=a; i<b; i++)
 
 I even found that most of these loops reused the same variable, i. The only things that changed between the loops were the values 'a' and 'b'. It is fairly obvious where I'm going with this. This statement can easily be condensed to much fewer characters, while only capturing the values 'a' and 'b' from the condensed version. I used a format
 
@@ -82,7 +82,7 @@ I even found that most of these loops reused the same variable, i. The only thin
 
 to represent the above for loop. The format of course is just a matter of personal preference. So, the for loop
 
-                                               for(int i=0; i<5; i++)
+                                          for(int i=0; i<5; i++)
 
 would be represented by
 
@@ -94,21 +94,21 @@ To write a vim command to replace this condensed version, I first need a regular
 The first letter will always be f (it's supposed to represent a for loop). 
 The second character onwards will represent the initial value of the loop variable i. Characters must be read until a '<' symbol is encountered. A representative of any such character is the character class [^<]. 
 The exact count of these characters isn't known before hand; the initial value of the loop variable could be any number of digits, or could be another variable whose name has multiple characters. We do know that atleast one character will be encountered though, the initial value needs to be atleast one digit or character. This string can be represented by [^<]\+
-Following the < symbol, all subsequent characters form the upper bound for the loop variable in the loop condition, whether this bound is a variable or a literal (constant). Again, this can be represented by \.\+ 
+Following the < symbol, all subsequent characters form the upper bound for the loop variable in the loop condition, whether this bound is a variable or a literal (constant). Again, this can be represented by .\+ 
 The regular expression is given below:
 
-                                                    f[^<]\+<\.\+
+                                                 f[^<]\+<.\+
 
 This expression just recognizes the strings defined by our pattern. We also need to capture the intial value and the upper bound. This can be done with a slight modification to the expression:
 
-                                                 f\([^<]\+\)<\(\.\+\)
+                                             f\([^<]\+\)<\(.\+\)
 
 Following this expression, the initial value for the loop variable is a string that can now be represented by \1, and the loop bound can now be represented by \2. Using this, it is very easy to create a regular expression that represents what we shall be replacing our macro with. The replacing string that forms a for loop in the place of our string is
 
-                                               for(int i=\1; i<\2; i++)
+                                          for(int i=\1; i<\2; i++)
 
 These expressions gain meaning within the confines of a search and replace command. We can replace all occurrences of our pattern with their respective for loops using the normal mode command:
 
-                                      :%s/f\([^<]\+\)<\(\.\+\)/for(int i=\1; i<\2; i++)/g
+                              :%s/f\([^<]\+\)<\(.\+\)/for(int i=\1; i<\2; i++)/g
 
 Voila! If we write this command after we are done writing the rest of our program, it 'expands' all the for loop snippets we've scattered through the program. 
