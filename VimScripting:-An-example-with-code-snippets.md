@@ -1,7 +1,7 @@
 **TL;DR**
 1) Download the folder Example1 from the repository. It is located in the Examples folder.
 2) Open the file Before.cpp in Vim or gVim.
-3) Go to the bottom of the page and copy the last command seen. Execute this command in Vim Normal mode.
+3) Go to the bottom of this webpage and copy the last command seen. Execute this command in Vim Normal mode.
 4) How does this work? Read on.
 
 **End of TL;DR**
