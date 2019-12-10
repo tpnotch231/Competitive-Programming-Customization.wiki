@@ -3,6 +3,7 @@
 2) Open the file Before.cpp in Vim or gVim.
 3) Go to the bottom of the page and copy the last command seen. Execute this command in Vim Normal mode.
 4) How does this work? Read on.
+
 **End of TL;DR**
 
 What is VimScripting? It's basically the process of writing plugins for Vim. And why would we like to learn it? Well, writing your own plugins seems redundant at first, but some simple plugins make it much more convenient to use Vim. This also improves the ability to customize Vim manyfold.
