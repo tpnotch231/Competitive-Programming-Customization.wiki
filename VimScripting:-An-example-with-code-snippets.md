@@ -111,4 +111,4 @@ These expressions gain meaning within the confines of a search and replace comma
 
                   :%s/f\([^<]\+\)<\(.\+\)/for(int i=\1; i<\2; i++)/g
 
-Voila! If we write this command after we are done writing the rest of our program, it 'expands' all the for loop snippets we've scattered through the program. 
+Voila! If we write this command after we are done writing the rest of our program, it 'expands' all the for loop snippets we've scattered through the program. Refer the examples folder and check Example1 for an example of this script working. The folder contains two files, Before.cpp and After.cpp. The program written simply reads an array as input and finds the sum of all its elements. Before.cpp shows the file with all snippets still intact. After.cpp shows the file after the command was run.
