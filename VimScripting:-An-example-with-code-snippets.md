@@ -99,10 +99,15 @@ would be represented by
 The seemingly pointless symbol < has it's purpose, as I shall elaborate later.
 
 To write a vim command to replace this condensed version, I first need a regular expression to recognize these strings first. That isn't too hard. 
+
 The first letter will always be f (it's supposed to represent a for loop). 
+
 The sequence of characters from  the second character onwards represents the initial value of the loop variable i. Characters must be read until a '<' symbol is encountered. A representative of all such characters is the character class [^<] 
+
 The exact count of these characters isn't known before hand; the initial value of the loop variable could be any number of digits, or could be another variable whose name has multiple characters. We do know that atleast one character will be encountered though; the initial value needs to be atleast one digit or character. This string can be represented by [^<]\+
+
 Following the < symbol, all subsequent characters form the upper bound for the loop variable in the loop condition, whether this bound is a variable or a literal (constant). Again, this can be represented by .\+ 
+
 The regular expression is given below:
 
                                    f[^<]\+<.\+
