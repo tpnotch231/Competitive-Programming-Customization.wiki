@@ -71,8 +71,8 @@ Do note this is a very roundabout way of doing things. The easier way to accompl
 
 The '\<' command only matches the following text if it appears at the beginning of a word. So \<h matches all 'h' that appear at the beginning of a word. It then replaces these with 'H', thus accomplishing the same job. A much more effective use of capture groups is shown below with snippets.
 
-_3) For expansion_
-Most of all my for loop statements were written for traversing an array. This may have been for either taking input, or reading an element and performing an operation, or for any other reason. But the one thing they had in common was that they were all of the form
+**3) For expansion**
+Most of all of my for loop statements were written for traversing an array. This may have been for either taking input, or reading an element and performing an operation, or for any other reason. But the one thing they had in common was that they were all of the form
 
                           for(int i=a; i<b; i++)
 
