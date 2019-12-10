@@ -4,7 +4,7 @@ Let me try and explain with an example I've written. Do note that there might be
 
 I felt the need to write this code because I noticed that in various programming contests I had been doing, I had to write 'for' statements (in C++) quite frequently. And 'for' statements require a lot of keystrokes to write in general. For instance,
 
-                                              for(int i=0; i<n; i++)
+                                    for(int i=0; i<n; i++)
 
 requires 25 keystrokes. For a statement that has to be written this frequently, 25 keystrokes is a huge number of keystrokes. 
 
@@ -16,13 +16,13 @@ First, a bit of background.
 Vim has a very powerful search and replace feature. This feature has incredible depth, but for the purpose of this article, only the very basics are required.
 The normal mode command
 
-                                              :%s/hello/Hello/g
+                                :%s/hello/Hello/g
 
 replace all occurrences of the string 'hello' with the string 'Hello'.
 
 The '%' in this command is the range of this search; '%' in Vim in most places it occurs refers to the current source file. Thus this '%' tells Vim to perform the search and replace across the entire file. If the search and replace needed to be performed only in the lines between line 3 and line 7 (both included) then the command would be
 
-                                              :3,7s/hello/Hello/g
+                                :3,7s/hello/Hello/g
 
 The 's' is the command for search and replace.
 
@@ -30,14 +30,14 @@ The 'g' at the end stands for global. It means that all occurrences of the strin
 
 All these options, though generally used, are not default. Thus, the search
 
-                                              :s/hello/Hello
+                                  :s/hello/Hello
 
 would only replace the first occurrence of 'hello' in the current line with 'Hello'.
 
 There is one more option that might be of use, the 'e' option. Vim, by default, informs the user if it doesn't find the search string. This is generally useful, as it indicates that a spelling mistake or such and the like may have been made. However, there are times when this turns out to be a nuisance, for example, the code given below in the coming few sections.
 In this case, the 'e' option can be used to silence Vim prompts stating that the search pattern hasn't been found. The 'e' has to be appended at the end of the search and replace. For instance
 
-                                               :%s/hello/Hello/ge
+                                :%s/hello/Hello/ge
 
 **Regular expressions in Vim**
 Vim search and replace draws its true power from regular expressions. Regular expression based pattern matching and replacing is extremely powerful, and it is what makes Vim search and replace so famous.
@@ -46,7 +46,7 @@ Again, the topic is very extensive in general, and only a very few subtopics are
 _1) Character classes and the ._
 In a regular expression in Vim, the '.' represents any non-whitespace character. So, the command
 
-                                               :%s/hello./Hello/g
+                                :%s/hello./Hello/g
 
 replaces strings like 'hello1', 'helloa', 'hello<', 'hello'' and so on.
 
@@ -57,7 +57,7 @@ The '\+' represents the previous character repeated one or more times. The patte
 _2) Capture groups_
 If there is a part of a pattern that needs to be replicated elsewhere, capture groups come in handy. For instance, while trying to capitalize the first letter of all words that start with 'h', the rest of the word can be included in a capture group. The sequence of characters to be captured has to be mentioned in the pattern between '\(' and '\)'. Capture groups are named '\1', '\2', '\3' and so on, in increasing order from left to right in the pattern.
 
-                                               :%s/ h\([a-z]\+\)/ H\1/g
+                          :%s/ h\([a-z]\+\)/ H\1/g
 
 capitalizes all words starting with 'h'. The search pattern h\([a-z]\+\) works as follows:
 The space shows that its a word to match.
@@ -67,28 +67,28 @@ Thus, the pattern matches the string 'hello', captures the 'ello', appends it to
 
 Do note this is a very roundabout way of doing things. The easier way to accomplish this is to use the following command
 
-                                               :%s/\<h/H/g
+                                :%s/\<h/H/g
 
 The '\<' command only matches the following text if it appears at the beginning of a word. So \<h matches all 'h' that appear at the beginning of a word. It then replaces these with 'H', thus accomplishing the same job. A much more effective use of capture groups is shown below with snippets.
 
 _3) For expansion_
 Most of all my for loop statements were written for traversing an array. This may have been for either taking input, or reading an element and performing an operation, or for any other reason. But the one thing they had in common was that they were all of the form
 
-                                          for(int i=a; i<b; i++)
+                          for(int i=a; i<b; i++)
 
 I even found that most of these loops reused the same variable, i. The only things that changed between the loops were the values 'a' and 'b'. It is fairly obvious where I'm going with this. This statement can easily be condensed to much fewer characters, while only capturing the values 'a' and 'b' from the condensed version. I used a format
 
-                                               fa<b
+                                    fa<b
 
 to represent the above for loop. The format of course is just a matter of personal preference. So, the for loop
 
-                                          for(int i=0; i<5; i++)
+                          for(int i=0; i<5; i++)
 
 would be represented by
 
-                                               f0<5
+                                    f0<5
 
-The seemingly pointless symbol and < has it's purpose, as I shall elaborate later.
+The seemingly pointless symbol < has it's purpose, as I shall elaborate later.
 
 To write a vim command to replace this condensed version, I first need a regular expression to recognize these strings first. That isn't too hard. 
 The first letter will always be f (it's supposed to represent a for loop). 
@@ -97,18 +97,18 @@ The exact count of these characters isn't known before hand; the initial value o
 Following the < symbol, all subsequent characters form the upper bound for the loop variable in the loop condition, whether this bound is a variable or a literal (constant). Again, this can be represented by .\+ 
 The regular expression is given below:
 
-                                                 f[^<]\+<.\+
+                                   f[^<]\+<.\+
 
 This expression just recognizes the strings defined by our pattern. We also need to capture the intial value and the upper bound. This can be done with a slight modification to the expression:
 
-                                             f\([^<]\+\)<\(.\+\)
+                              f\([^<]\+\)<\(.\+\)
 
 Following this expression, the initial value for the loop variable is a string that can now be represented by \1, and the loop bound can now be represented by \2. Using this, it is very easy to create a regular expression that represents what we shall be replacing our macro with. The replacing string that forms a for loop in the place of our string is
 
-                                          for(int i=\1; i<\2; i++)
+                              for(int i=\1; i<\2; i++)
 
 These expressions gain meaning within the confines of a search and replace command. We can replace all occurrences of our pattern with their respective for loops using the normal mode command:
 
-                              :%s/f\([^<]\+\)<\(.\+\)/for(int i=\1; i<\2; i++)/g
+                  :%s/f\([^<]\+\)<\(.\+\)/for(int i=\1; i<\2; i++)/g
 
 Voila! If we write this command after we are done writing the rest of our program, it 'expands' all the for loop snippets we've scattered through the program. 
