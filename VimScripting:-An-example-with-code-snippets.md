@@ -52,6 +52,7 @@ Vim search and replace draws its true power from regular expressions. Regular ex
 Again, the topic is very extensive in general, and only a very few subtopics are required for this article. These are
 
 _1) Character classes and the ._
+
 In a regular expression in Vim, the '.' represents any non-whitespace character. So, the command
 
                                 :%s/hello./Hello/g
@@ -63,6 +64,7 @@ A character class represents a set of characters. It is denoted by a set of char
 The '\+' represents the previous character repeated one or more times. The pattern a\+ represents 'a', 'aa', 'aaa' and so on. The pattern [abc]\+ represents 'a', 'b', 'c', 'ab', 'ac', 'ba', 'bc', 'aa', 'abc', 'abb' and so on. .\+ represents any sequence of non whitespace characters.
 
 _2) Capture groups_
+
 If there is a part of a pattern that needs to be replicated elsewhere, capture groups come in handy. For instance, while trying to capitalize the first letter of all words that start with 'h', the rest of the word can be included in a capture group. The sequence of characters to be captured has to be mentioned in the pattern between '\(' and '\)'. Capture groups are named '\1', '\2', '\3' and so on, in increasing order from left to right in the pattern.
 
                           :%s/ h\([a-z]\+\)/ H\1/g
