@@ -69,17 +69,17 @@ If there is a part of a pattern that needs to be replicated elsewhere, capture g
 
                           :%s/ h\([a-z]\+\)/ H\1/g
 
-capitalizes all words starting with 'h'. The search pattern h\([a-z]\\+\) works as follows:
+capitalizes all words starting with 'h'. The search pattern h\\([a-z]\\+\\) works as follows:
 The space shows that its a word to match.
 The h is the first character of the words we are trying to capitalize.
-[a-z] is any letter after the h, and the \\+ says that the word can have as many letters after the h as needed. Thus, this pattern matches any words starting with h and because of the \( \) captures all the trailing characters after the h. The text used to replace has the capital 'H' as its first character, and uses whatever was captured earlier (through \1) as the rest of the word.
+[a-z] is any letter after the h, and the \\+ says that the word can have as many letters after the h as needed. Thus, this pattern matches any words starting with h and because of the \\( \\) captures all the trailing characters after the h. The text used to replace has the capital 'H' as its first character, and uses whatever was captured earlier (through \\1) as the rest of the word.
 Thus, the pattern matches the string 'hello', captures the 'ello', appends it to H and replaces the original match. It does the same for words like 'hand', 'hover', 'hallow', 'herring', 'hounding', 'harrowing', etc. 
 
 Do note this is a very roundabout way of doing things. The easier way to accomplish this is to use the following command
 
                                 :%s/\<h/H/g
 
-The '\<' command only matches the following text if it appears at the beginning of a word. So \<h matches all 'h' that appear at the beginning of a word. It then replaces these with 'H', thus accomplishing the same job. A much more effective use of capture groups is shown below with snippets.
+The '\\<' command only matches the following text if it appears at the beginning of a word. So \\<h matches all 'h' that appear at the beginning of a word. It then replaces these with 'H', thus accomplishing the same job. A much more effective use of capture groups is shown below with snippets.
 
 **3) For expansion**
 Most of my for loop statements were written with traversing an array in mind. This may have been for either taking input, or reading an element and performing an operation, or for any other reason. But the one thing they had in common was that they were all of the form
@@ -118,7 +118,7 @@ This expression just recognizes the strings defined by our pattern. We also need
 
                               f\([^<]\+\)<\(.\+\)
 
-Following this expression, the initial value for the loop variable is a string that can now be represented by \1, and the loop bound can now be represented by \2. Using this, it is very easy to create a regular expression that represents what we shall be replacing our macro with. The string that forms a for loop in the place of our string is
+Following this expression, the initial value for the loop variable is a string that can now be represented by \\1, and the loop bound can now be represented by \\2. Using this, it is very easy to create a regular expression that represents what we shall be replacing our macro with. The string that forms a for loop in the place of our string is
 
                               for(int i=\1; i<\2; i++)
 
