@@ -61,18 +61,18 @@ replaces strings like 'hello1', 'helloa', 'hello<', 'hello'' and so on.
 
 A character class represents a set of characters. It is denoted by a set of characters in between '[' and ']' (eg [abc]). It represents any one of the characters in it. For instance, [abc] represents any of 'a', 'b' and 'c'. The pattern hello[abc] represents any of the strings 'helloa', 'hellob' or 'helloc'. The character class [a-z] represents any of the lower case alphabet ('a', 'b', ... 'z'). Alphanumeric characters are commonly represented by the class [a-zA-Z0-9]. Sometimes we need to recognize all characters except for a certain character or a set of characters. This can be done by using the '^' symbol. The class [^abc] recognizes any single character except for 'a', 'b' or 'c'.
 
-The '\+' represents the previous character repeated one or more times. The pattern a\+ represents 'a', 'aa', 'aaa' and so on. The pattern [abc]\+ represents 'a', 'b', 'c', 'ab', 'ac', 'ba', 'bc', 'aa', 'abc', 'abb' and so on. .\+ represents any sequence of non whitespace characters.
+The '\\+' represents the previous character repeated one or more times. The pattern a\\+ represents 'a', 'aa', 'aaa' and so on. The pattern [abc]\\+ represents 'a', 'b', 'c', 'ab', 'ac', 'ba', 'bc', 'aa', 'abc', 'abb' and so on. .\\+ represents any sequence of non whitespace characters.
 
 _2) Capture groups_
 
-If there is a part of a pattern that needs to be replicated elsewhere, capture groups come in handy. For instance, while trying to capitalize the first letter of all words that start with 'h', the rest of the word can be included in a capture group. The sequence of characters to be captured has to be mentioned in the pattern between '\(' and '\)'. Capture groups are named '\1', '\2', '\3' and so on, in increasing order from left to right in the pattern.
+If there is a part of a pattern that needs to be replicated elsewhere, capture groups come in handy. For instance, while trying to capitalize the first letter of all words that start with 'h', the rest of the word can be included in a capture group. The sequence of characters to be captured has to be mentioned in the pattern between '\\(' and '\\)'. Capture groups are named '\\1', '\\2', '\\3' and so on, in increasing order from left to right in the pattern.
 
                           :%s/ h\([a-z]\+\)/ H\1/g
 
-capitalizes all words starting with 'h'. The search pattern h\([a-z]\+\) works as follows:
+capitalizes all words starting with 'h'. The search pattern h\([a-z]\\+\) works as follows:
 The space shows that its a word to match.
 The h is the first character of the words we are trying to capitalize.
-[a-z] is any letter after the h, and the \+ says that the word can have as many letters after the h as needed. Thus, this pattern matches any words starting with h and because of the \( \) captures all the trailing characters after the h. The text used to replace has the capital 'H' as its first character, and uses whatever was captured earlier (through \1) as the rest of the word.
+[a-z] is any letter after the h, and the \\+ says that the word can have as many letters after the h as needed. Thus, this pattern matches any words starting with h and because of the \( \) captures all the trailing characters after the h. The text used to replace has the capital 'H' as its first character, and uses whatever was captured earlier (through \1) as the rest of the word.
 Thus, the pattern matches the string 'hello', captures the 'ello', appends it to H and replaces the original match. It does the same for words like 'hand', 'hover', 'hallow', 'herring', 'hounding', 'harrowing', etc. 
 
 Do note this is a very roundabout way of doing things. The easier way to accomplish this is to use the following command
@@ -108,7 +108,7 @@ The sequence of characters from  the second character onwards represents the ini
 
 The exact count of these characters isn't known before hand; the initial value of the loop variable could be any number of digits, or could be another variable whose name has multiple characters. We do know that atleast one character will be encountered though; the initial value needs to be atleast one digit or character. This string can be represented by [^<]\\+
 
-Following the < symbol, all subsequent characters form the upper bound for the loop variable in the loop condition, whether this bound is a variable or a literal (constant). Again, this can be represented by .\+ 
+Following the < symbol, all subsequent characters form the upper bound for the loop variable in the loop condition, whether this bound is a variable or a literal (constant). Again, this can be represented by .\\+ 
 
 The regular expression is given below:
 
