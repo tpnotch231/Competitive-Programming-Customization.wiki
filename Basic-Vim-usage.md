@@ -6,9 +6,11 @@ There's not much of a point in learning to customize a piece of software that we
 There's two rules of thumb to keep in mind while traversing Vim's 'handbook', so to speak.
 
 _1) Vim is designed for text editing:_
+
 Most text editors designed for coding are designed with typing code in mind. Vim is designed for editing text. That is why, for instance, that the Normal mode (to be explained below) is the default mode in Vim, and the Insert mode (to be explained below) requires an additional key press on starting.
 
-_2) Vim is designed for the keyboard_
+_2) Vim is designed for the keyboard:_
+
 Making even the save and open options keystroke only seems like a radical choice, but it is more a relic of an era where the mouse was non existent. And it is a rather powerful relic at that. Moving your hand away from the keyboard and to the mouse is an inexcusable waste of time to the experienced typist. The ability to do everything on the keyboard, once you are used to it, will improve your speed manyfold. This principle is also reflected in the choice of making the h,j,k,l keys movement keys (will be elaborated further below), instead of just leaving that job to the arrow keys.
 
 **The modes of Vim**
