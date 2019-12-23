@@ -4,6 +4,7 @@ Given the time, execute the command 'vimtutor' on the Ubuntu terminal. This page
 There's not much of a point in learning to customize a piece of software that we can barely even navigate. And the rumoured Vim learning curve speaks for itself. Nevertheless, the seemingly strange conventions that Vim follows are little more than a slight roadbump on the way to using one of the most versatile text editors ever.
 
 There's two rules of thumb to keep in mind while traversing Vim's 'handbook', so to speak.
+
 _1) Vim is designed for text editing:_
 Most text editors designed for coding are designed with typing code in mind. Vim is designed for editing text. That is why, for instance, that the Normal mode (to be explained below) is the default mode in Vim, and the Insert mode (to be explained below) requires an additional key press on starting.
 
