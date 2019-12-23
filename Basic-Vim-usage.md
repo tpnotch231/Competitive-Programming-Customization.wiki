@@ -21,7 +21,7 @@ At this point, we should probably save anything that we've typed so far. To do s
 
 What about opening a file? In Normal mode, typing ':e ' followed by a file name opens that file for editing in Vim. Alternatively Vim can be opened with the file name as a command line argument. Alternatively, ':o ' followed by a file name can also be used to open a file for editing. This of course, is done again in Normal mode. ':o ' and ':e ' have subtle differences however. For instance, type ':set wildmenu' in Normal mode. Then type ':e ' and then press the 'Tab' key. A list of directories and files in the current directory should show up. This however won't work with the ':o ' command.
 
-What's that? You pressed 'Tab' after typing only ':e' before typing the space bar? And a list of commands starting with 'e' showed up? .... You didn't do that? Well try it out.
+What's that? You pressed 'Tab' after typing only ':e' before pressing the space bar? And a list of commands starting with 'e' showed up? .... You didn't do that? Well try it out.
 
 It didn't work? It only expanded to ':earlier'? Try typing ':set wildmenu' and do it again. 
 
